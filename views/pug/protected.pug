@@ -1,0 +1,28 @@
+extends layout
+
+block content
+  .container
+    .badge Protected Route
+
+    h1= title
+    p Це захищена сторінка (JWT перевірено).
+
+    .card
+      h3 Дані користувача
+      p
+        strong Користувач:
+        |  #{user.username}
+      p
+        strong ID:
+        |  #{user.id}
+
+    form(action="/auth/logout", method="POST", onsubmit="event.preventDefault(); logout();")
+      button(type="submit") Вийти
+
+  script.
+    async function logout() {
+      const res = await fetch('/auth/logout', { method: 'POST' });
+      const data = await res.json();
+      alert(data.message);
+      window.location.href = '/';
+    }

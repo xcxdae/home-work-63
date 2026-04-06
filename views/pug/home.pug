@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  .container
+    .badge Express + PUG + EJS + JWT + Cookies
+
+    h1= title
+    p Поточна тема: 
+      strong #{theme}
+
+    .card
+      h2 PUG сторінка
+      p Це головна сторінка, згенерована через PUG.
+      p Тут працює:
+      ul
+        li favicon для всіх HTML сторінок
+        li збереження теми через cookies
+        li JWT авторизація
+        li захищені маршрути
+
+    .card
+      h3 Зміна теми
+      form(action="/theme/set", method="POST", onsubmit="event.preventDefault(); setTheme(this);")
+        select(name="theme")
+          option(value="light") Light
+          option(value="dark") Dark
+        br
+        button(type="submit") Зберегти тему
+
+    .card
+      h3 JWT маршрути
+      p Для тесту використовуй форми нижче:
+      ul
+        li
+          a(href="/ejs-register") EJS Register
+        li
+          a(href="/ejs-login") EJS Login
+        li
+          a(href="/protected") PUG Protected (потрібен JWT)
+        li
+          a(href="/ejs-home") EJS Home
+
+  script.
+    async function setTheme(form) {
+      const formData = new FormData(form);
+      const theme = formData.get('theme');
+
+      const res = await fetch('/theme/set', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ theme })
+      });
+
+      const data = await res.json();
+      alert(data.message);
+      location.reload();
+    }
